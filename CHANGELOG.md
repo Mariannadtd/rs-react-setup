@@ -77,3 +77,11 @@
 - **Decision & justification:** Kept the submitted search as the effect trigger, used the previously chosen ignore flag for stale responses, and represented the lifecycle with one status-based state.
 - **Concepts explained:** External API response types versus an internal application model, async/await, URLSearchParams, response.ok, useEffect dependencies and cleanup, and error narrowing with instanceof Error.
 - **TODO:** Explain and extract the current-weather display, remove the App length warning, and add behavioral tests for loading, success, and error.
+
+## 2026-12-11 — Custom hook boundary
+
+- **Did:** Decided where the weather-search lifecycle should live.
+- **Options considered:** Keep React state and useEffect inside App with ordinary helper functions, or extract them into a useWeather custom hook.
+- **Decision & justification:** I chose useWeather because search state, weather loading, and result handling form one piece of logic that should be separated from component markup.
+- **Concepts explained:** Ordinary functions handle data operations, while custom hooks encapsulate related React state, effects, and handlers.
+- **TODO:** Extract the existing weather lifecycle into useWeather and verify lint, tests, and build.
