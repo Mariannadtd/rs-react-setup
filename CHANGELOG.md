@@ -1,1 +1,79 @@
-# Decision log — Weather Dashboard (Task 1)
+## 2026-12-08 — Initial component approach
+
+- **Did:** Verified the starter project and planned the initial UI structure.
+- **Options considered:** Splitting the UI into components immediately or starting in `App.tsx` and extracting components after the basic flow becomes clear.
+- **Decision & justification:** I will start in one file because it will help me understand the complete flow first. I will extract components once their responsibilities become clear.
+- **Concepts explained:** Component responsibility and incremental refactoring.
+- **TODO:** Build the initial static layout, then extract the search, weather result, and saved-locations areas into components.
+
+## 2026-12-09 — Static dashboard layout
+
+- **Did:** Replaced the starter placeholder with a semantic search form and sections for current weather and saved locations.
+- **Options considered:** Keeping the placeholder until state was added or building the static structure first.
+- **Decision & justification:** I built the static layout first in one file because it is easier for me to understand the complete interface before adding logic and extracting components.
+- **Concepts explained:** Semantic form labels, JSX root elements, void elements, and verification with lint, tests, and production build.
+- **TODO:** Make the city input and units selector controlled with `useState`.
+
+## 2026-12-09 — Units value validation
+
+- **Did:** Chose how the units selector value will be validated before updating React state.
+- **Options considered:** Trust the fixed HTML options with `as Units`, or explicitly check for `metric` and `imperial`.
+- **Decision & justification:** I chose an explicit check. We control the HTML options, but the runtime check confirms that the value is valid for the TypeScript union.
+- **Concepts explained:** Union types, type assertions, runtime validation, and TypeScript narrowing.
+- **TODO:** Add controlled state for the units selector.
+
+## 2026-12-09 — Weather data source
+
+- **Did:** Selected the data source for city search and current weather.
+- **Options considered:** A key-free public API with real network requests or a local mock with predefined data.
+- **Decision & justification:** I chose Open-Meteo because I want to practice making a real API request.
+- **Concepts explained:** An API provides external data; city lookup and weather lookup are separate requests.
+- **TODO:** Model a submitted search and trigger the requests through useEffect.
+
+## 2026-12-09 — Submitted search state
+
+- **Did:** Chose how to store the city and units submitted by the form.
+- **Options considered:** Two separate submitted values or one `searchRequest` object containing both values.
+- **Decision & justification:** I chose one `searchRequest` object because two separate states require more code to maintain.
+- **Concepts explained:** A submitted search is a snapshot of related values; `null` can represent that no search has been submitted yet.
+- **TODO:** Handle form submission and store the submitted search.
+
+## 2026-12-09 — Search form state ownership
+
+- **Did:** Decided where the city and units draft state will live after extracting the search form.
+- **Options considered:** Keep the draft state in App and pass it through props, or keep it inside SearchForm and send only the submitted request to App.
+- **Decision & justification:** I chose to keep the draft state inside SearchForm because the weather area should not react to every letter before the user presses Search.
+- **Concepts explained:** State should live in the closest component that needs it; draft form values and submitted values are different states.
+- **TODO:** Extract SearchForm and pass the completed search to App through an onSearch prop.
+
+## 2026-12-09 — SearchForm extraction
+
+- **Did:** Extracted the search form into SearchForm and connected it to App through an onSearch callback prop.
+- **Options considered:** Keep the draft state in App or move it into the form component.
+- **Decision & justification:** I kept the draft inside SearchForm because other parts of the page should react only after Search is pressed.
+- **Concepts explained:** Props, callback props, parent and child components, one-way data flow, and component responsibility.
+- **TODO:** Fetch weather when searchRequest changes.
+
+## 2026-12-09 — Stale request handling
+
+- **Did:** Chose how to prevent an older weather response from overwriting a newer search.
+- **Options considered:** Cancel the old request with AbortController or let it finish and ignore its result.
+- **Decision & justification:** I chose to ignore the old result because this approach looks like it requires fewer actions.
+- **Concepts explained:** useEffect dependencies, stale responses, race conditions, and effect cleanup.
+- **TODO:** Implement the search effect with an ignore flag.
+
+## 2026-12-09 — Current weather state model
+
+- **Did:** Chose how to represent the current search lifecycle.
+- **Options considered:** Separate loading, data, and error states or one state object with a status.
+- **Decision & justification:** Declined by student — chose one state object with a status but gave no separate justification. Justification still owed.
+- **Concepts explained:** A union state prevents incompatible loading, success, and error states from existing simultaneously.
+- **TODO:** Define WeatherResult and WeatherState, then connect them to the search effect.
+
+## 2026-12-11 — Open-Meteo search lifecycle
+
+- **Did:** Added typed Open-Meteo responses, city geocoding, current-weather loading, and the search lifecycle through useEffect.
+- **Options considered:** Starting requests while the user types or only after form submission; cancelling stale requests or ignoring their results; separate state variables or one status-based state.
+- **Decision & justification:** Kept the submitted search as the effect trigger, used the previously chosen ignore flag for stale responses, and represented the lifecycle with one status-based state.
+- **Concepts explained:** External API response types versus an internal application model, async/await, URLSearchParams, response.ok, useEffect dependencies and cleanup, and error narrowing with instanceof Error.
+- **TODO:** Explain and extract the current-weather display, remove the App length warning, and add behavioral tests for loading, success, and error.
