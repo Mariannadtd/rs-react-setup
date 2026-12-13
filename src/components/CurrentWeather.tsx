@@ -1,10 +1,11 @@
-import type { WeatherState } from '../types';
+import type { WeatherResult, WeatherState } from '../types';
 
 interface CurrentWeatherProps {
   weatherState: WeatherState;
+  onSave: (result: WeatherResult) => void;
 }
 
-export function CurrentWeather({ weatherState }: CurrentWeatherProps) {
+export function CurrentWeather({ weatherState, onSave }: CurrentWeatherProps) {
   return (
     <section>
       <h2>Current weather</h2>
@@ -18,6 +19,9 @@ export function CurrentWeather({ weatherState }: CurrentWeatherProps) {
         <p>
           {weatherState.data.name}: {weatherState.data.temperature}
           {weatherState.data.units === 'metric' ? ' °C' : ' °F'}
+          <button type="button" onClick={() => onSave(weatherState.data)}>
+            Save location
+          </button>
         </p>
       )}
     </section>

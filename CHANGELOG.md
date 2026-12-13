@@ -85,3 +85,39 @@
 - **Decision & justification:** I chose useWeather because search state, weather loading, and result handling form one piece of logic that should be separated from component markup.
 - **Concepts explained:** Ordinary functions handle data operations, while custom hooks encapsulate related React state, effects, and handlers.
 - **TODO:** Extract the existing weather lifecycle into useWeather and verify lint, tests, and build.
+
+## 2026-12-12 — Saved locations state management
+
+- **Did:** Chose how to manage the saved-locations collection and each item's fetch lifecycle.
+- **Options considered:** Update the array through useState handlers or centralize add, remove, loading, success, and error transitions in a reducer.
+- **Decision & justification:** I chose useReducer because useState would spread similar array-update logic across multiple handlers, while a reducer keeps the transitions in one place.
+- **Concepts explained:** A reducer is a pure function that receives the current state and an action and returns the next state.
+- **TODO:** Define SavedLocation, reducer actions, and the saved-locations reducer.
+
+## 2026-12-13 — Saved locations and persistence
+
+- **Did:** Added saving, removing, and individual refetching of saved locations.
+- **Decision & justification:** Used `useReducer` because the collection has several related transitions: add, remove, loading, success, and error.
+- **Did:** Added a reusable `useLocalStorage` hook.
+- **Decision & justification:** Kept persistence outside components so saved locations survive page reloads without coupling the UI to browser storage.
+- **Concepts explained:** Reducer actions, per-item request lifecycle, custom hooks, JSON serialization, and localStorage.
+- **TODO:** Add an Error Boundary and unit tests.
+
+## 2026-12-13 — Error Boundary and testing strategy
+
+- **Did:** Added an Error Boundary with fallback UI, error logging, and a user-triggered test error.
+- **Decision & justification:** Used a class component only for the Error Boundary because React requires this lifecycle API for traditional error boundaries.
+- **Test strategy:** Tests focus on user-visible behavior instead of implementation details.
+- **Did:** Added tests for the search form, saved locations, weather API, weather hooks, localStorage hook, and reducer.
+- **Network testing:** All external weather requests are mocked; tests do not access the real API.
+- **Coverage:** Statements 91.52%, branches 63.75%, functions 94.87%, lines 91.37%.
+- **Concepts explained:** Error boundaries, fallback UI, mocked functions, mocked fetch requests, hook testing, reducer testing, and behavior-focused tests.
+- **TODO:** Deploy the application and update the Pull Request description.
+
+## 2026-12-13 — Saved-location refetch hook
+
+- **Did:** Decided how to split the long `useSavedLocations` hook.
+- **Options considered:** Extract the refetch lifecycle into a separate custom hook, or keep one hook and move only the async request into ordinary helper functions.
+- **Decision & justification:** I chose a separate `useSavedLocationRefetch` hook because both approaches are suitable, but separating the refetch state and effect looks simpler to me.
+- **Concepts explained:** A custom hook can own related state, effects, and handlers while the parent hook coordinates the overall feature.
+- **TODO:** Extract the refetch lifecycle without changing its behavior.
