@@ -121,3 +121,11 @@
 - **Decision & justification:** I chose a separate `useSavedLocationRefetch` hook because both approaches are suitable, but separating the refetch state and effect looks simpler to me.
 - **Concepts explained:** A custom hook can own related state, effects, and handlers while the parent hook coordinates the overall feature.
 - **TODO:** Extract the refetch lifecycle without changing its behavior.
+
+## 2026-12-13 — Visual design
+
+- **Did:** Chose the visual direction for the weather dashboard.
+- **Options considered:** Keep the browser-default appearance or add a custom editorial layout with plain CSS.
+- **Decision & justification:** I chose a warm neutral background, black typography, and a bright orange accent to match the supplied museum-style reference.
+- **Concepts explained:** CSS variables, responsive grid layout, visual hierarchy, focus states, and responsive typography.
+- **TODO:** Add the stylesheet, verify the mobile layout, and update the deployment.
