@@ -129,3 +129,12 @@
 - **Decision & justification:** I chose a warm neutral background, black typography, and a bright orange accent to match the supplied museum-style reference.
 - **Concepts explained:** CSS variables, responsive grid layout, visual hierarchy, focus states, and responsive typography.
 - **TODO:** Add the stylesheet, verify the mobile layout, and update the deployment.
+
+## 2026-12-14 — Final verification and deployment
+
+- **Did:** Completed the Weather Dashboard, added responsive styling, and deployed the application to GitHub Pages.
+- **Decision & justification:** I chose one status-based `WeatherState` because it prevents incompatible states such as loading and success from existing at the same time.
+- **Verification:** Lint, formatting, tests, coverage, production build, and the AI coaching harness passed successfully.
+- **Coverage:** Statements 92.37%, branches 65.78%, functions 95.12%, lines 92.24%.
+- **Deployment:** https://mariannadtd.github.io/rs-react-setup/
+- **TODO:** None.
