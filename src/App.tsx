@@ -6,41 +6,9 @@
  * assistant, and build it in small, understood steps. Replace this component as
  * you go, and record each decision in CHANGELOG.md.
  */
-import { Link, Navigate, NavLink, Outlet, Route, Routes } from 'react-router';
-
-function Layout() {
-  return (
-    <>
-      <header>
-        <p>Character Catalog</p>
-
-        <nav aria-label="Main navigation">
-          <ul>
-            <li>
-              <NavLink to="/characters?page=1">Characters</NavLink>
-            </li>
-            <li>
-              <NavLink to="/about">About</NavLink>
-            </li>
-          </ul>
-        </nav>
-      </header>
-
-      <Outlet />
-    </>
-  );
-}
-
-function CharactersPage() {
-  return (
-    <main>
-      <h1>Character Catalog</h1>
-      <p>The character list will be displayed here.</p>
-
-      <Outlet />
-    </main>
-  );
-}
+import { Link, Navigate, Route, Routes } from 'react-router';
+import { Layout } from './components/Layout';
+import { CharactersPage } from './pages/CharactersPage';
 
 function CharacterDetailsPlaceholder() {
   return (

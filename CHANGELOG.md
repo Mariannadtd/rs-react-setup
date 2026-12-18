@@ -40,3 +40,11 @@
 - **Concepts explained:** BrowserRouter, MemoryRouter, Routes, Route, Navigate, index routes, dynamic parameters, nested routes, Outlet, and wildcard routes.
 - **Verification:** Formatting, linting, production build, unit test, and manual route checks passed.
 - **TODO:** Add navigation links and a working link from the 404 page.
+
+## 2026-12-18 — Route component organization
+
+- **Did:** Moved the shared layout and character catalog page out of App.tsx and added a single check command for formatting, linting, building, and testing.
+- **Decision & justification:** Kept route declarations in App.tsx and moved page markup into focused components so the route configuration remains readable as the application grows.
+- **Concepts explained:** Component responsibilities, named exports and imports, nested Outlet placement, and chained package scripts.
+- **Verification:** Formatting, linting, production build, and unit tests passed.
+- **TODO:** Define the API response types and load the first page of characters.
