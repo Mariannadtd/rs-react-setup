@@ -1,1 +1,42 @@
 # Decision log — Character Catalog (Task 2)
+
+## 2026-12-16 — Router choice
+
+- **Did:** Chose the router for the Character Catalog application.
+- **Options considered:** React Router and TanStack Router; compared their routing APIs, learning curve, documentation, URL parameter handling, and compatibility with future state and API-query libraries.
+- **Decision & justification:** I chose React Router because it has a lower entry threshold, simpler route organization, and more learning materials. It also works well with state-management and API-query libraries that will be used in future tasks.
+- **Concepts explained:** Client-side routing, SPA navigation, nested routes, URL parameters, and search parameters.
+- **TODO:** Choose the React Router mode before installing and configuring the router.
+
+## 2026-12-16 — React Router mode
+
+- **Did:** Chose the React Router mode for the application.
+- **Options considered:** Declarative Mode and Data Mode; compared component-based routes, route loaders, loading and error handling, testability, and the number of additional React Router concepts to learn.
+- **Decision & justification:** I chose Declarative Mode because it is easier to learn, lets me study routing and state management separately, and allows state-management and API-query libraries to be added later without first learning additional React Router mechanisms.
+- **Concepts explained:** BrowserRouter, Routes, Route, RouterProvider, route loaders, and component-driven data fetching.
+- **TODO:** Install React Router and choose the URL schema for pagination, search, and character details.
+
+## 2026-12-16 — URL schema
+
+- **Did:** Defined the URL structure for the character list, pagination, search, and selected character.
+- **Options considered:** Keeping all values in search parameters, placing the character ID in the path, or placing both the page and character ID in the path. Compared shareable links, browser navigation, route meaning, and the division between path and search parameters.
+- **Decision & justification:** I chose to keep the character ID in the path and pagination and search in the search parameters because this provides a good balance between implementation simplicity and clear architecture.
+- **Concepts explained:** Path parameters, search parameters, useParams, useSearchParams, shareable URLs, and URL-driven state.
+- **TODO:** Plan the route tree and configure the shared layout with Outlet.
+
+## 2026-12-18 — Route configuration style
+
+- **Did:** Chose how routes will be declared in React Router.
+- **Options considered:** A route-object array passed to useRoutes and JSX routes declared with Routes and Route. Compared familiarity with Vue Router, readability of nested routes, and the React concepts to learn.
+- **Decision & justification:** I chose Routes and Route because I want to learn the JSX-based React Router approach.
+- **Concepts explained:** BrowserRouter provides routing context, useRoutes converts route objects into elements, and Routes with Route express the same route hierarchy through JSX.
+- **TODO:** Create the initial nested route tree and adapt the existing test to use MemoryRouter.
+
+## 2026-12-18 — Router foundation
+
+- **Did:** Connected BrowserRouter, created the initial nested route tree, added the catalog, detail placeholder, About, and 404 routes, and adapted the smoke test to use MemoryRouter.
+- **Options considered:** Followed the previously chosen Declarative Mode, JSX route configuration, and URL schema with the character ID in the path.
+- **Decision & justification:** Used nested routes because the task requires a shared layout and a detail view rendered through Outlet while the character list remains visible.
+- **Concepts explained:** BrowserRouter, MemoryRouter, Routes, Route, Navigate, index routes, dynamic parameters, nested routes, Outlet, and wildcard routes.
+- **Verification:** Formatting, linting, production build, unit test, and manual route checks passed.
+- **TODO:** Add navigation links and a working link from the 404 page.

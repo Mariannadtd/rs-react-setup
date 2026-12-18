@@ -6,15 +6,83 @@
  * assistant, and build it in small, understood steps. Replace this component as
  * you go, and record each decision in CHANGELOG.md.
  */
-export function App() {
+import { Link, Navigate, NavLink, Outlet, Route, Routes } from 'react-router';
+
+function Layout() {
+  return (
+    <>
+      <header>
+        <p>Character Catalog</p>
+
+        <nav aria-label="Main navigation">
+          <ul>
+            <li>
+              <NavLink to="/characters?page=1">Characters</NavLink>
+            </li>
+            <li>
+              <NavLink to="/about">About</NavLink>
+            </li>
+          </ul>
+        </nav>
+      </header>
+
+      <Outlet />
+    </>
+  );
+}
+
+function CharactersPage() {
   return (
     <main>
-      <h1>Character Catalog — start here</h1>
-      <p>
-        Open <code>TASK.md</code> for the requirements, then work through them with your AI
-        assistant as a coach (see <code>CLAUDE.md</code>). Log every decision in{' '}
-        <code>CHANGELOG.md</code>.
-      </p>
+      <h1>Character Catalog</h1>
+      <p>The character list will be displayed here.</p>
+
+      <Outlet />
     </main>
+  );
+}
+
+function CharacterDetailsPlaceholder() {
+  return (
+    <aside>
+      <h2>Character details</h2>
+      <p>The selected character will be displayed here.</p>
+    </aside>
+  );
+}
+
+function AboutPage() {
+  return (
+    <main>
+      <h1>About</h1>
+      <p>Information about the author will be displayed here.</p>
+    </main>
+  );
+}
+
+function NotFoundPage() {
+  return (
+    <main>
+      <h1>404 — Page not found</h1>
+      <p>The requested page does not exist.</p>
+      <Link to="/characters?page=1">Return to the character catalog</Link>
+    </main>
+  );
+}
+
+export function App() {
+  return (
+    <Routes>
+      <Route element={<Layout />}>
+        <Route index element={<Navigate to="/characters?page=1" replace />} />
+
+        <Route path="characters" element={<CharactersPage />}>
+          <Route path=":characterId" element={<CharacterDetailsPlaceholder />} />
+        </Route>
+
+        <Route path="about" element={<AboutPage />} />
+        <Route path="*" element={<NotFoundPage />} />
+      </Route>
+    </Routes>
   );
 }
