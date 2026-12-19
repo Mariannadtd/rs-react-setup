@@ -2,23 +2,31 @@ import { NavLink, Outlet } from 'react-router';
 
 export function Layout() {
   return (
-    <>
-      <header>
-        <p>Character Catalog</p>
+    <div className="app-shell">
+      <header className="site-header">
+        <NavLink className="brand" to="/characters?page=1">
+          Portal Catalog
+        </NavLink>
 
-        <nav aria-label="Main navigation">
+        <nav className="main-navigation" aria-label="Main navigation">
           <ul>
             <li>
-              <NavLink to="/characters?page=1">Characters</NavLink>
+              <NavLink className="nav-link" to="/characters?page=1">
+                Characters
+              </NavLink>
             </li>
             <li>
-              <NavLink to="/about">About</NavLink>
+              <NavLink className="nav-link" to="/about">
+                About
+              </NavLink>
             </li>
           </ul>
         </nav>
       </header>
 
-      <Outlet />
-    </>
+      <div className="page-container">
+        <Outlet />
+      </div>
+    </div>
   );
 }

@@ -48,3 +48,11 @@
 - **Concepts explained:** Component responsibilities, named exports and imports, nested Outlet placement, and chained package scripts.
 - **Verification:** Formatting, linting, production build, and unit tests passed.
 - **TODO:** Define the API response types and load the first page of characters.
+
+## 2026-12-18 — Visual direction
+
+- **Did:** Chose the visual direction for the character catalog.
+- **Options considered:** A light catalog, a dark science-fiction interface, and a neutral educational interface.
+- **Decision & justification:** I chose the dark science-fiction style because it is connected with the cartoon.
+- **Concepts explained:** Visual hierarchy, theme colors, responsive card grids, reusable CSS classes, and active navigation states.
+- **TODO:** Add the global stylesheet and create a static visual preview before connecting the API.
