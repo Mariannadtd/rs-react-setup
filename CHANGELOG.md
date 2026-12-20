@@ -72,3 +72,11 @@
 - **Concepts explained:** Custom hooks, URL search parameters, route parameters, programmatic navigation, props, loading states, and nested Outlet rendering.
 - **Verification:** Formatting, linting, build, tests, search, pagination, detail opening, closing, and browser navigation passed.
 - **TODO:** Complete the About page and expand automated tests.
+
+## 2026-12-20 — Deployment platform
+
+- **Did:** Chose the deployment platform and prepared the application for GitHub Pages.
+- **Options considered:** GitHub Pages, Netlify, and Vercel.
+- **Decision & justification:** I chose GitHub Pages because I have always used it for my course projects.
+- **Concepts explained:** Vite base path, BrowserRouter basename, GitHub Actions deployment, and SPA fallback.
+- **TODO:** Verify the deployed application and add its URL to the Pull Request.
