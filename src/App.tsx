@@ -8,7 +8,7 @@
  */
 import { Link, Navigate, Route, Routes } from 'react-router';
 import { Layout } from './components/Layout';
-import { CharactersPage } from './pages/CharactersPage';
+import { CatalogPage } from './pages/CatalogPage';
 
 function CharacterDetailsPlaceholder() {
   return (
@@ -44,7 +44,7 @@ export function App() {
       <Route element={<Layout />}>
         <Route index element={<Navigate to="/characters?page=1" replace />} />
 
-        <Route path="characters" element={<CharactersPage />}>
+        <Route path="characters" element={<CatalogPage />}>
           <Route path=":characterId" element={<CharacterDetailsPlaceholder />} />
         </Route>
 

@@ -56,3 +56,11 @@
 - **Decision & justification:** I chose the dark science-fiction style because it is connected with the cartoon.
 - **Concepts explained:** Visual hierarchy, theme colors, responsive card grids, reusable CSS classes, and active navigation states.
 - **TODO:** Add the global stylesheet and create a static visual preview before connecting the API.
+
+## 2026-12-20 — API-backed catalog and URL search
+
+- **Did:** Replaced preview data with the Rick and Morty API, added typed loading and error state through a custom hook, extracted Card, Header, and SearchForm components, and renamed CharactersPage to CatalogPage.
+- **Decision & justification:** Kept page and search state in the URL so links remain shareable and browser back/forward navigation restores the visible catalog state.
+- **Concepts explained:** useState, useEffect cleanup, custom hooks, props, controlled inputs, useSearchParams, URLSearchParams, loading and error rendering, and component keys.
+- **Verification:** Formatting, linting, production build, unit test, API loading, URL search, and browser navigation passed.
+- **TODO:** Implement Previous and Next buttons using the page query parameter and API pagination information.

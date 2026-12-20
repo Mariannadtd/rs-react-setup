@@ -1,4 +1,4 @@
-import { Link } from 'react-router';
+import { Link, useLocation } from 'react-router';
 import type { Character } from '../types/character';
 
 interface CardProps {
@@ -6,6 +6,7 @@ interface CardProps {
 }
 
 export function Card({ character }: CardProps) {
+  const location = useLocation();
   return (
     <article className="character-card">
       <img className="character-image" src={character.image} alt={character.name} />
@@ -15,7 +16,7 @@ export function Card({ character }: CardProps) {
         <p className="character-status">
           {character.status} · {character.species}
         </p>
-        <Link className="character-link" to={`/characters/${character.id}?page=1`}>
+        <Link className="character-link" to={`/characters/${character.id}${location.search}`}>
           View details
         </Link>
       </div>
