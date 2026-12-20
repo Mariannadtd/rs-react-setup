@@ -64,3 +64,11 @@
 - **Concepts explained:** useState, useEffect cleanup, custom hooks, props, controlled inputs, useSearchParams, URLSearchParams, loading and error rendering, and component keys.
 - **Verification:** Formatting, linting, production build, unit test, API loading, URL search, and browser navigation passed.
 - **TODO:** Implement Previous and Next buttons using the page query parameter and API pagination information.
+
+## 2026-12-20 — Catalog data, pagination, and character details
+
+- **Did:** Connected the catalog to the API, added URL search and pagination, and implemented a routed character details panel with loading, error, and close states.
+- **Decision & justification:** Kept page, search, and selected character in the URL so the visible interface can be restored by a shared link or browser navigation.
+- **Concepts explained:** Custom hooks, URL search parameters, route parameters, programmatic navigation, props, loading states, and nested Outlet rendering.
+- **Verification:** Formatting, linting, build, tests, search, pagination, detail opening, closing, and browser navigation passed.
+- **TODO:** Complete the About page and expand automated tests.

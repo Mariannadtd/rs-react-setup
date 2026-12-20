@@ -9,15 +9,7 @@
 import { Link, Navigate, Route, Routes } from 'react-router';
 import { Layout } from './components/Layout';
 import { CatalogPage } from './pages/CatalogPage';
-
-function CharacterDetailsPlaceholder() {
-  return (
-    <aside>
-      <h2>Character details</h2>
-      <p>The selected character will be displayed here.</p>
-    </aside>
-  );
-}
+import { CharacterDetails } from './components/CharacterDetails';
 
 function AboutPage() {
   return (
@@ -45,7 +37,7 @@ export function App() {
         <Route index element={<Navigate to="/characters?page=1" replace />} />
 
         <Route path="characters" element={<CatalogPage />}>
-          <Route path=":characterId" element={<CharacterDetailsPlaceholder />} />
+          <Route path=":characterId" element={<CharacterDetails />} />
         </Route>
 
         <Route path="about" element={<AboutPage />} />
