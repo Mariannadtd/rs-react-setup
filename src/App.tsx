@@ -10,15 +10,7 @@ import { Link, Navigate, Route, Routes } from 'react-router';
 import { Layout } from './components/Layout';
 import { CatalogPage } from './pages/CatalogPage';
 import { CharacterDetails } from './components/CharacterDetails';
-
-function AboutPage() {
-  return (
-    <main>
-      <h1>About</h1>
-      <p>Information about the author will be displayed here.</p>
-    </main>
-  );
-}
+import { AboutPage } from './pages/AboutPage';
 
 function NotFoundPage() {
   return (

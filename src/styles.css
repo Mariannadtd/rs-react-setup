@@ -318,3 +318,44 @@ a {
   margin: 0;
   color: #d7e1eb;
 }
+
+.about-page {
+  display: grid;
+  min-height: 60vh;
+  place-items: center;
+}
+
+.about-card {
+  width: min(100%, 42rem);
+  padding: clamp(1.5rem, 5vw, 3rem);
+  border: 1px solid rgb(105 217 212 / 25%);
+  border-radius: 1.5rem;
+  background: #0c1d2c;
+  box-shadow: 0 1.5rem 5rem rgb(0 0 0 / 28%);
+}
+
+.about-card h1 {
+  margin-top: 0;
+  font-size: clamp(2rem, 6vw, 4rem);
+}
+
+.about-card p {
+  color: #aebdcd;
+  line-height: 1.7;
+}
+
+.about-links {
+  display: flex;
+  margin-top: 1.5rem;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.about-links a {
+  padding: 0.75rem 1rem;
+  border-radius: 0.75rem;
+  color: #07111f;
+  background: #b7ff85;
+  font-weight: 800;
+  text-decoration: none;
+}
