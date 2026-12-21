@@ -13,7 +13,7 @@ export function CatalogPage() {
   const { characters, info, isLoading, error } = useCharacters(page, search);
 
   return (
-    <main>
+    <main className="catalog-page">
       <SearchForm key={search} initialSearch={search} />
 
       {isLoading && <p>Loading characters...</p>}

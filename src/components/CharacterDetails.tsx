@@ -43,19 +43,28 @@ export function CharacterDetails() {
   }
 
   return (
-    <aside className="character-details" aria-label="Character details">
+    <>
       <button
-        className="detail-close"
+        className="details-backdrop"
         type="button"
-        aria-label="Close character details"
+        aria-label="Close details overlay"
         onClick={handleClose}
-      >
-        Close
-      </button>
+      />
 
-      {isLoading && <p>Loading character details...</p>}
-      {error && <p role="alert">{error}</p>}
-      {character && <DetailsContent character={character} />}
-    </aside>
+      <aside className="character-details" aria-label="Character details">
+        <button
+          className="detail-close"
+          type="button"
+          aria-label="Close character details"
+          onClick={handleClose}
+        >
+          Close
+        </button>
+
+        {isLoading && <p>Loading character details...</p>}
+        {error && <p role="alert">{error}</p>}
+        {character && <DetailsContent character={character} />}
+      </aside>
+    </>
   );
 }

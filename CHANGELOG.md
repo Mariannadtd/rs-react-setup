@@ -80,3 +80,13 @@
 - **Decision & justification:** I chose GitHub Pages because I have always used it for my course projects.
 - **Concepts explained:** Vite base path, BrowserRouter basename, GitHub Actions deployment, and SPA fallback.
 - **TODO:** Verify the deployed application and add its URL to the Pull Request.
+
+## 2026-12-21 — E2E scope and structure
+
+- **Did:** Chose the Page Object structure for Playwright E2E tests.
+- **Decision & justification:** I chose Page Object helpers to learn how reusable browser actions and page elements can be separated from test scenarios.
+- **E2E scope:** Pagination, search, opening and closing character details, and the 404 page.
+- **Implemented:** Added Page Object helpers and Playwright scenarios for pagination, search, character details, and the 404 page.
+- **Testing:** Added Vitest and RTL tests with a mocked network for routing, pagination, search, and character details.
+- **Verification:** Formatting, linting, build, 4 unit tests, 4 E2E tests, and the coaching harness passed.
+- **Coverage:** Statements 86.59%, branches 65.21%, functions 89.28%, lines 86.59%.
