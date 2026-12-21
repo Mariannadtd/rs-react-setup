@@ -6,15 +6,35 @@
  * assistant, and build it in small, understood steps. Replace this component as
  * you go, and record each decision in CHANGELOG.md.
  */
-export function App() {
+import { Link, Navigate, Route, Routes } from 'react-router';
+import { Layout } from './components/Layout';
+import { CatalogPage } from './pages/CatalogPage';
+import { CharacterDetails } from './components/CharacterDetails';
+import { AboutPage } from './pages/AboutPage';
+
+function NotFoundPage() {
   return (
     <main>
-      <h1>Character Catalog — start here</h1>
-      <p>
-        Open <code>TASK.md</code> for the requirements, then work through them with your AI
-        assistant as a coach (see <code>CLAUDE.md</code>). Log every decision in{' '}
-        <code>CHANGELOG.md</code>.
-      </p>
+      <h1>404 — Page not found</h1>
+      <p>The requested page does not exist.</p>
+      <Link to="/characters?page=1">Return to the character catalog</Link>
     </main>
+  );
+}
+
+export function App() {
+  return (
+    <Routes>
+      <Route element={<Layout />}>
+        <Route index element={<Navigate to="/characters?page=1" replace />} />
+
+        <Route path="characters" element={<CatalogPage />}>
+          <Route path=":characterId" element={<CharacterDetails />} />
+        </Route>
+
+        <Route path="about" element={<AboutPage />} />
+        <Route path="*" element={<NotFoundPage />} />
+      </Route>
+    </Routes>
   );
 }
